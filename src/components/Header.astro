@@ -1,0 +1,308 @@
+---
+import Button from "./Button.astro";
+
+const links = [
+  { label: "Inicio", href: "/" },
+  { label: "Nuestra historia", href: "/nosotros/" },
+  { label: "Carta", href: "/carta/" },
+  { label: "Experiencia", href: "/experiencia/" },
+  { label: "Contacto", href: "/contacto/" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header" data-site-header data-menu-open="false">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="/" aria-label="Bistro Verde, ir al inicio">
+      <img src="/logo/logo-dark.svg" alt="" width="620" height="136" />
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      data-menu-toggle
+    >
+      <span class="menu-toggle__icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <nav class="primary-nav" id="primary-navigation" aria-label="Navegación principal" data-menu-panel>
+      <ul class="primary-nav__list">
+        {links.map(({ label, href }) => (
+          <li>
+            <a class="primary-nav__link" href={href} aria-current={currentPath === href ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Button variant="primary" as="a" href="/contacto/#reservas" class="primary-nav__cta">
+        Reservar una mesa
+      </Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector("[data-site-header]");
+
+  if (header instanceof HTMLElement) {
+    const toggle = header.querySelector("[data-menu-toggle]");
+    const panel = header.querySelector("[data-menu-panel]");
+    const desktopQuery = window.matchMedia("(min-width: 961px)");
+
+    if (toggle instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+      let previousHtmlOverflow = "";
+      let previousBodyOverflow = "";
+
+      const setMenuOpen = (open: boolean, returnFocus = false) => {
+        const wasOpen = header.dataset.menuOpen === "true";
+        const shouldOpen = open && !desktopQuery.matches;
+
+        if (shouldOpen && !wasOpen) {
+          previousHtmlOverflow = document.documentElement.style.overflow;
+          previousBodyOverflow = document.body.style.overflow;
+          document.documentElement.style.overflow = "hidden";
+          document.body.style.overflow = "hidden";
+        } else if (!shouldOpen && wasOpen) {
+          document.documentElement.style.overflow = previousHtmlOverflow;
+          document.body.style.overflow = previousBodyOverflow;
+        }
+
+        header.dataset.menuOpen = String(shouldOpen);
+        toggle.setAttribute("aria-expanded", String(shouldOpen));
+        toggle.setAttribute(
+          "aria-label",
+          shouldOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación",
+        );
+
+        if (returnFocus) toggle.focus();
+      };
+
+      toggle.addEventListener("click", () => {
+        setMenuOpen(header.dataset.menuOpen !== "true");
+      });
+
+      panel.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && header.dataset.menuOpen === "true") {
+          setMenuOpen(false, true);
+        }
+      });
+
+      desktopQuery.addEventListener("change", (event) => {
+        if (event.matches) setMenuOpen(false);
+      });
+
+      header.dataset.enhanced = "true";
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    --header-mobile-height: 4.5rem;
+
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    border-bottom: 1px solid var(--color-cream);
+    background: var(--color-warm-white);
+  }
+
+  .site-header__inner {
+    display: flex;
+    width: min(100%, 90rem);
+    min-height: 5.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(var(--space-4), 2.5vw, var(--space-8));
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-4), 3vw, 2.5rem);
+  }
+
+  .site-header__brand {
+    display: block;
+    width: clamp(10.5rem, 17vw, 13rem);
+    flex: 0 0 auto;
+  }
+
+  .site-header__brand img {
+    width: 100%;
+    height: auto;
+  }
+
+  .primary-nav {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(var(--space-4), 2vw, var(--space-6));
+  }
+
+  .primary-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(var(--space-3), 1.4vw, var(--space-6));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .primary-nav__link {
+    display: inline-block;
+    padding-block: var(--space-2);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    text-underline-offset: 0.3em;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+  }
+
+  .primary-nav__link:hover,
+  .primary-nav__link[aria-current="page"] {
+    color: var(--color-forest-green);
+    text-decoration: underline;
+    text-decoration-color: var(--color-sage-green);
+    text-decoration-thickness: 2px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .site-header__inner {
+      min-height: var(--header-mobile-height);
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0;
+    }
+
+    .site-header__brand {
+      width: clamp(10.5rem, 45vw, 13rem);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 2.875rem;
+      height: 2.875rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--color-sage-green);
+      border-radius: var(--radius-medium);
+      background: var(--color-warm-white);
+      color: var(--color-forest-green);
+      cursor: pointer;
+    }
+
+    .menu-toggle__icon {
+      display: grid;
+      width: 1.25rem;
+      gap: 0.25rem;
+    }
+
+    .menu-toggle__icon span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition:
+        transform var(--transition-fast),
+        opacity var(--transition-fast);
+    }
+
+    .site-header[data-menu-open="true"] .menu-toggle__icon span:first-child {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .site-header[data-menu-open="true"] .menu-toggle__icon span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .site-header[data-menu-open="true"] .menu-toggle__icon span:last-child {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .primary-nav {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-4);
+      padding: var(--space-4) 0 var(--space-6);
+    }
+
+    .primary-nav__list {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .primary-nav__list li + li {
+      border-top: 1px solid var(--color-cream);
+    }
+
+    .primary-nav__link {
+      display: block;
+      padding-block: var(--space-3);
+      font-size: 1rem;
+    }
+
+    :global(.primary-nav__cta) {
+      width: 100%;
+    }
+
+    .site-header[data-enhanced="true"] .menu-toggle {
+      display: inline-flex;
+    }
+
+    .site-header[data-enhanced="true"] .primary-nav {
+      position: fixed;
+      z-index: 100;
+      top: var(--header-mobile-height);
+      right: 0;
+      left: 0;
+      display: none;
+      max-height: calc(100dvh - var(--header-mobile-height));
+      overflow-y: auto;
+      padding: var(--space-4) max(var(--space-4), calc((100vw - 42rem) / 2)) var(--space-6);
+      border-top: 1px solid var(--color-cream);
+      border-bottom: 1px solid var(--color-sage-green);
+      background: var(--color-warm-white);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .site-header[data-enhanced="true"][data-menu-open="true"] .primary-nav {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 961px) {
+    .primary-nav {
+      display: flex !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle__icon span,
+    .primary-nav__link {
+      transition: none;
+    }
+  }
+</style>
