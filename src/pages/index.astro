@@ -1,0 +1,375 @@
+---
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const palette = [
+  { name: "Forest Green", value: "#244C3A" },
+  { name: "Sage Green", value: "#A8B9A0" },
+  { name: "Cream", value: "#F5F1E8" },
+  { name: "Warm White", value: "#FFFDF8" },
+  { name: "Terracotta", value: "#C87959" },
+  { name: "Charcoal", value: "#292E29" },
+  { name: "Muted Gray", value: "#777D75" },
+];
+---
+
+<MainLayout
+  title="Identidad visual | Bistro Verde"
+  description="Demostración del sistema de identidad visual de Bistro Verde."
+>
+  <div class="demo-shell">
+    <p class="demo-notice label">Demostración de identidad visual · etapa de revisión</p>
+
+    <section class="intro" aria-labelledby="page-title">
+      <img
+        class="intro__logo"
+        src="/logo/logo-dark.svg"
+        alt="Bistro Verde, cocina de estación"
+        width="620"
+        height="136"
+      />
+      <p class="label">Sistema visual · 2026</p>
+      <h1 id="page-title">Sistema visual en construcción.</h1>
+      <p class="intro__copy text-secondary">
+        Una primera muestra de logotipo, color, tipografía y componentes para revisar el lenguaje visual.
+      </p>
+    </section>
+
+    <section class="demo-section" aria-labelledby="logos-title">
+      <div class="section-heading">
+        <div>
+          <p class="label">01 · Marca</p>
+          <h2 id="logos-title">Logotipo e isotipo</h2>
+        </div>
+        <p class="text-secondary">Versiones tipográficas en SVG, preparadas para fondos claros y oscuros.</p>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-panel logo-panel--light">
+          <img src="/logo/logo-dark.svg" alt="Logotipo oscuro de Bistro Verde" width="620" height="136" />
+          <span class="text-secondary">Aplicación sobre fondo claro</span>
+        </div>
+        <div class="logo-panel logo-panel--dark">
+          <img src="/logo/logo-light.svg" alt="Logotipo claro de Bistro Verde" width="620" height="136" />
+          <span class="logo-panel__caption">Aplicación sobre fondo oscuro</span>
+        </div>
+        <div class="symbol-panel">
+          <img src="/logo/symbol.svg" alt="Isotipo geométrico de hoja" width="64" height="64" />
+          <span class="text-secondary">Isotipo · favicon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="palette" aria-labelledby="palette-title">
+      <div class="section-heading">
+        <div>
+          <p class="label">02 · Color</p>
+          <h2 id="palette-title">Paleta de marca</h2>
+        </div>
+        <p class="text-secondary">Tonos de bosque, hierbas, cerámica y papel cálido.</p>
+      </div>
+      <ul class="swatch-grid" aria-label="Colores de la identidad visual">
+        {palette.map((color) => (
+          <li class="swatch">
+            <span class="swatch__color" style={`--swatch-color: ${color.value}`} aria-hidden="true"></span>
+            <span class="swatch__name">{color.name}</span>
+            <code>{color.value}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="demo-section" aria-labelledby="type-title">
+      <div class="section-heading">
+        <div>
+          <p class="label">03 · Tipografía</p>
+          <h2 id="type-title">Jerarquía tipográfica</h2>
+        </div>
+        <p class="text-secondary">Playfair Display aporta carácter editorial; DM Sans mantiene la lectura clara.</p>
+      </div>
+      <Card variant="outlined">
+        <p class="label">Encabezado principal · Playfair Display</p>
+        <h3 class="type-sample">Sabores que siguen su tiempo.</h3>
+        <p class="text-secondary">Texto secundario · DM Sans, para información de apoyo y lectura continua.</p>
+        <p class="price">$ 12.500 <span class="price__note">Precio de muestra tipográfica</span></p>
+      </Card>
+    </section>
+
+    <section class="demo-section" aria-labelledby="buttons-title">
+      <div class="section-heading">
+        <div>
+          <p class="label">04 · Interacción</p>
+          <h2 id="buttons-title">Botones</h2>
+        </div>
+        <p class="text-secondary">Variantes, tamaños y estados accesibles, sin comportamiento añadido.</p>
+      </div>
+      <div class="button-row">
+        <Button variant="primary" as="a" href="#cards">Primary · enlace</Button>
+        <Button variant="secondary" type="button">Secondary · botón</Button>
+        <Button variant="outline" size="small" type="button">Outline · pequeño</Button>
+        <Button variant="primary" size="large" type="button" disabled>Disabled</Button>
+      </div>
+    </section>
+
+    <section class="demo-section demo-section--last" id="cards" aria-labelledby="cards-title">
+      <div class="section-heading">
+        <div>
+          <p class="label">05 · Superficies</p>
+          <h2 id="cards-title">Tarjetas</h2>
+        </div>
+        <p class="text-secondary">Contenedores editoriales reutilizables con contenido por slots.</p>
+      </div>
+      <div class="card-grid">
+        <Card variant="default" spacing="comfortable">
+          <h3 slot="header">Superficie base</h3>
+          <p>Fondo cálido y borde sutil para contenido independiente.</p>
+          <span slot="footer" class="label">Variante default</span>
+        </Card>
+        <Card variant="outlined" spacing="compact">
+          <h3 slot="header">Contorno ligero</h3>
+          <p>Un marco de salvia deja que el contenido conserve el protagonismo.</p>
+          <span slot="footer" class="label">Variante outlined</span>
+        </Card>
+        <Card variant="elevated" spacing="comfortable">
+          <h3 slot="header">Elevación discreta</h3>
+          <p>Una sombra suave separa la tarjeta sin competir con la tipografía.</p>
+          <span slot="footer" class="label">Variante elevated</span>
+        </Card>
+      </div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .demo-shell {
+    width: min(calc(100% - 2 * var(--space-4)), var(--content-width));
+    margin-inline: auto;
+    padding-block: var(--space-6) var(--space-16);
+  }
+
+  .demo-notice {
+    width: fit-content;
+    margin: 0 0 var(--space-8);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
+    background: var(--color-cream);
+  }
+
+  .intro {
+    max-width: var(--content-width-narrow);
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .intro__logo {
+    width: min(100%, 38rem);
+    margin-bottom: var(--space-8);
+  }
+
+  .intro .label,
+  .section-heading .label {
+    margin-bottom: var(--space-3);
+  }
+
+  .intro h1 {
+    max-width: 12ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .intro__copy {
+    max-width: 58ch;
+    margin: 0;
+  }
+
+  .demo-section {
+    padding-block: var(--space-12);
+    border-top: 1px solid var(--color-sage-green);
+  }
+
+  .demo-section--last {
+    padding-bottom: var(--space-4);
+  }
+
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.7fr);
+    align-items: end;
+    gap: var(--space-8);
+    margin-bottom: var(--space-6);
+  }
+
+  .section-heading h2 {
+    margin: 0;
+  }
+
+  .section-heading > p {
+    max-width: 42ch;
+    margin: 0 0 var(--space-1);
+  }
+
+  .logo-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(7rem, 0.5fr);
+    gap: var(--space-4);
+  }
+
+  .logo-panel,
+  .symbol-panel {
+    display: flex;
+    min-width: 0;
+    min-height: 10rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    border: 1px solid var(--color-cream);
+    border-radius: var(--radius-large);
+  }
+
+  .logo-panel img {
+    width: 100%;
+    height: auto;
+  }
+
+  .logo-panel--light,
+  .symbol-panel {
+    background: var(--color-warm-white);
+  }
+
+  .logo-panel--dark {
+    border-color: var(--color-forest-green);
+    background: var(--color-forest-green);
+  }
+
+  .logo-panel__caption {
+    color: var(--color-warm-white);
+    font-size: var(--text-secondary);
+  }
+
+  .symbol-panel {
+    align-items: center;
+    text-align: center;
+  }
+
+  .symbol-panel img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-1);
+  }
+
+  .swatch__color {
+    min-height: 4rem;
+    border: 1px solid rgb(41 46 41 / 12%);
+    border-radius: var(--radius-medium);
+    background: var(--swatch-color);
+  }
+
+  .swatch__name {
+    font-size: var(--text-secondary);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .swatch code {
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+  }
+
+  .type-sample {
+    margin-bottom: var(--space-3);
+  }
+
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    margin: var(--space-6) 0 0;
+  }
+
+  .price__note {
+    color: var(--color-charcoal);
+    font-size: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .card-grid h3 {
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  @media (max-width: 760px) {
+    .section-heading {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .logo-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .symbol-panel {
+      grid-column: 1 / -1;
+      min-height: 8rem;
+      flex-direction: row;
+    }
+
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .demo-shell {
+      width: min(calc(100% - 2 * var(--space-3)), var(--content-width));
+    }
+
+    .demo-section {
+      padding-block: var(--space-8);
+    }
+
+    .logo-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .logo-panel {
+      min-height: 8rem;
+      padding: var(--space-4);
+    }
+
+    .symbol-panel {
+      grid-column: auto;
+    }
+
+    .button-row > * {
+      flex: 1 1 auto;
+    }
+  }
+</style>

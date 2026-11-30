@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+
+  --color-forest-green: #244c3a;
+  --color-sage-green: #a8b9a0;
+  --color-cream: #f5f1e8;
+  --color-warm-white: #fffdf8;
+  --color-terracotta: #c87959;
+  --color-charcoal: #292e29;
+  --color-muted-gray: #777d75;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", "Segoe UI", Arial, sans-serif;
+
+  --text-heading-1: clamp(2.5rem, 6vw, 4.5rem);
+  --text-heading-2: clamp(2rem, 4.5vw, 3.25rem);
+  --text-heading-3: clamp(1.5rem, 3vw, 2rem);
+  --text-body: clamp(1rem, 1.15vw, 1.125rem);
+  --text-secondary: 0.9375rem;
+  --text-label: 0.75rem;
+  --text-price: clamp(1.25rem, 2vw, 1.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --content-width: 72rem;
+  --content-width-narrow: 48rem;
+
+  --radius-small: 0.25rem;
+  --radius-medium: 0.5rem;
+  --radius-large: 1rem;
+
+  --shadow-soft: 0 0.5rem 1.5rem rgb(41 46 41 / 8%);
+
+  --transition-fast: 160ms ease;
+  --transition-medium: 240ms ease;
+}

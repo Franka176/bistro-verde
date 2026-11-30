@@ -1,0 +1,79 @@
+---
+interface Props {
+  variant?: "default" | "outlined" | "elevated";
+  spacing?: "compact" | "comfortable";
+  class?: string;
+}
+
+const { variant = "default", spacing = "comfortable", class: className } = Astro.props;
+---
+
+<article class:list={["card", `card--${variant}`, `card--${spacing}`, className]}>
+  {Astro.slots.has("media") && (
+    <div class="card__media"><slot name="media" /></div>
+  )}
+  {Astro.slots.has("header") && (
+    <div class="card__header"><slot name="header" /></div>
+  )}
+  <div class="card__content"><slot /></div>
+  {Astro.slots.has("footer") && (
+    <div class="card__footer"><slot name="footer" /></div>
+  )}
+</article>
+
+<style>
+  .card {
+    min-width: 0;
+    border: 1px solid var(--color-cream);
+    border-radius: var(--radius-large);
+    background: var(--color-warm-white);
+  }
+
+  .card--default {
+    border-color: var(--color-cream);
+  }
+
+  .card--outlined {
+    border-color: var(--color-sage-green);
+    background: transparent;
+  }
+
+  .card--elevated {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card--compact {
+    padding: var(--space-4);
+  }
+
+  .card--comfortable {
+    padding: var(--space-6);
+  }
+
+  .card__media {
+    margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) var(--space-4);
+    overflow: hidden;
+    border-radius: var(--radius-large) var(--radius-large) 0 0;
+  }
+
+  .card--comfortable .card__media {
+    margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-6);
+  }
+
+  .card__header,
+  .card__footer {
+    color: var(--color-forest-green);
+  }
+
+  .card__header {
+    margin-bottom: var(--space-3);
+  }
+
+  .card__footer {
+    margin-top: var(--space-4);
+  }
+
+  .card__content :last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 136" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Bistro Verde</title>
+  <desc id="logo-description">Bistro Verde, cocina de estación</desc>
+  <g aria-hidden="true" transform="translate(20 34)">
+    <path d="M4 55C4 29 22 8 55 5 53 37 35 56 4 55Z" fill="#A8B9A0" />
+    <path d="M11 49 46 15M26 35l-2-14m11 3 13 1" fill="none" stroke="#244C3A" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" />
+  </g>
+  <text x="96" y="78" fill="#FFFDF8" font-family="'Playfair Display', Georgia, serif" font-size="51" font-weight="600" letter-spacing="2.4">BISTRO VERDE</text>
+  <text x="100" y="108" fill="#FFFDF8" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="3.1">COCINA DE ESTACIÓN</text>
+</svg>

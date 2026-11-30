@@ -1,0 +1,132 @@
+---
+interface SharedProps {
+  variant?: "primary" | "secondary" | "outline";
+  size?: "small" | "medium" | "large";
+  label?: string;
+  class?: string;
+}
+
+type Props = SharedProps &
+  (
+    | {
+        as?: "button";
+        type?: "button" | "submit" | "reset";
+        disabled?: boolean;
+        href?: never;
+      }
+    | {
+        as: "a";
+        href: string;
+        target?: "_blank" | "_self" | "_parent" | "_top";
+        rel?: string;
+        type?: never;
+        disabled?: never;
+      }
+  );
+
+const props = Astro.props;
+const variant = props.variant ?? "primary";
+const size = props.size ?? "medium";
+const classNames = ["button", `button--${variant}`, `button--${size}`, props.class]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  props.as === "a" ? (
+    <a
+      class={classNames}
+      href={props.href}
+      target={props.target}
+      rel={props.target === "_blank" ? (props.rel ?? "noopener noreferrer") : props.rel}
+    >
+      <slot>{props.label}</slot>
+    </a>
+  ) : (
+    <button class={classNames} type={props.type ?? "button"} disabled={props.disabled}>
+      <slot>{props.label}</slot>
+    </button>
+  )
+}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+    font-family: var(--font-body);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .button--small {
+    min-height: 2.25rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.875rem;
+  }
+
+  .button--medium {
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-6);
+    font-size: 1rem;
+  }
+
+  .button--large {
+    min-height: 3.25rem;
+    padding: var(--space-4) var(--space-8);
+    font-size: 1.0625rem;
+  }
+
+  .button--primary {
+    border-color: var(--color-forest-green);
+    background: var(--color-forest-green);
+    color: var(--color-warm-white);
+  }
+
+  .button--primary:hover:not(:disabled) {
+    border-color: var(--color-sage-green);
+    background: var(--color-sage-green);
+    color: var(--color-charcoal);
+  }
+
+  .button--secondary {
+    border-color: var(--color-cream);
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+
+  .button--secondary:hover:not(:disabled) {
+    border-color: var(--color-sage-green);
+    background: var(--color-sage-green);
+  }
+
+  .button--outline {
+    border-color: var(--color-forest-green);
+    background: transparent;
+    color: var(--color-forest-green);
+  }
+
+  .button--outline:hover:not(:disabled) {
+    background: var(--color-forest-green);
+    color: var(--color-warm-white);
+  }
+
+  .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  :global(.button:focus-visible) {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+</style>
