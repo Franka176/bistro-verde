@@ -34,6 +34,10 @@ const currentPath = Astro.url.pathname;
     </button>
 
     <nav class="primary-nav" id="primary-navigation" aria-label="Navegación principal" data-menu-panel>
+      <button class="primary-nav__close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
       <ul class="primary-nav__list">
         {links.map(({ label, href }) => (
           <li>
@@ -56,24 +60,44 @@ const currentPath = Astro.url.pathname;
   if (header instanceof HTMLElement) {
     const toggle = header.querySelector("[data-menu-toggle]");
     const panel = header.querySelector("[data-menu-panel]");
+    const closeButton = header.querySelector("[data-menu-close]");
     const desktopQuery = window.matchMedia("(min-width: 961px)");
 
-    if (toggle instanceof HTMLButtonElement && panel instanceof HTMLElement) {
+    if (
+      toggle instanceof HTMLButtonElement &&
+      panel instanceof HTMLElement &&
+      closeButton instanceof HTMLButtonElement
+    ) {
       let previousHtmlOverflow = "";
       let previousBodyOverflow = "";
+      let previousBodyPosition = "";
+      let previousBodyTop = "";
+      let previousBodyWidth = "";
+      let lockedScrollY = 0;
 
       const setMenuOpen = (open: boolean, returnFocus = false) => {
         const wasOpen = header.dataset.menuOpen === "true";
         const shouldOpen = open && !desktopQuery.matches;
 
         if (shouldOpen && !wasOpen) {
+          lockedScrollY = window.scrollY;
           previousHtmlOverflow = document.documentElement.style.overflow;
           previousBodyOverflow = document.body.style.overflow;
+          previousBodyPosition = document.body.style.position;
+          previousBodyTop = document.body.style.top;
+          previousBodyWidth = document.body.style.width;
           document.documentElement.style.overflow = "hidden";
           document.body.style.overflow = "hidden";
+          document.body.style.position = "fixed";
+          document.body.style.top = `-${lockedScrollY}px`;
+          document.body.style.width = "100%";
         } else if (!shouldOpen && wasOpen) {
           document.documentElement.style.overflow = previousHtmlOverflow;
           document.body.style.overflow = previousBodyOverflow;
+          document.body.style.position = previousBodyPosition;
+          document.body.style.top = previousBodyTop;
+          document.body.style.width = previousBodyWidth;
+          window.scrollTo(0, lockedScrollY);
         }
 
         header.dataset.menuOpen = String(shouldOpen);
@@ -83,11 +107,32 @@ const currentPath = Astro.url.pathname;
           shouldOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación",
         );
 
-        if (returnFocus) toggle.focus();
+        if (shouldOpen) closeButton.focus();
+        else if (returnFocus) toggle.focus();
       };
 
       toggle.addEventListener("click", () => {
         setMenuOpen(header.dataset.menuOpen !== "true");
+      });
+
+      closeButton.addEventListener("click", () => setMenuOpen(false, true));
+
+      panel.addEventListener("keydown", (event) => {
+        if (event.key !== "Tab" || header.dataset.menuOpen !== "true") return;
+
+        const focusableElements = Array.from(
+          panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement?.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement?.focus();
+        }
       });
 
       panel.querySelectorAll("a").forEach((link) => {
@@ -101,7 +146,10 @@ const currentPath = Astro.url.pathname;
       });
 
       desktopQuery.addEventListener("change", (event) => {
-        if (event.matches) setMenuOpen(false);
+        if (event.matches && header.dataset.menuOpen === "true") {
+          setMenuOpen(false);
+          panel.querySelector("a")?.focus();
+        }
       });
 
       header.dataset.enhanced = "true";
@@ -182,6 +230,10 @@ const currentPath = Astro.url.pathname;
   }
 
   .menu-toggle {
+    display: none;
+  }
+
+  .primary-nav__close {
     display: none;
   }
 
@@ -274,18 +326,54 @@ const currentPath = Astro.url.pathname;
 
     .site-header[data-enhanced="true"] .primary-nav {
       position: fixed;
-      z-index: 100;
-      top: var(--header-mobile-height);
-      right: 0;
-      left: 0;
+      z-index: 101;
+      inset: 0;
       display: none;
-      max-height: calc(100dvh - var(--header-mobile-height));
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: none;
       overflow-y: auto;
-      padding: var(--space-4) max(var(--space-4), calc((100vw - 42rem) / 2)) var(--space-6);
-      border-top: 1px solid var(--color-cream);
-      border-bottom: 1px solid var(--color-sage-green);
+      overscroll-behavior: contain;
+      padding: max(var(--space-4), env(safe-area-inset-top))
+        max(var(--space-4), calc((100vw - 42rem) / 2), env(safe-area-inset-right))
+        max(var(--space-6), env(safe-area-inset-bottom))
+        max(var(--space-4), calc((100vw - 42rem) / 2), env(safe-area-inset-left));
       background: var(--color-warm-white);
-      box-shadow: var(--shadow-soft);
+      box-shadow: none;
+    }
+
+    .site-header[data-enhanced="true"] .primary-nav__close {
+      position: relative;
+      display: inline-flex;
+      width: 3rem;
+      height: 3rem;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-end;
+      margin-bottom: var(--space-6);
+      border: 1px solid var(--color-sage-green);
+      border-radius: var(--radius-medium);
+      background: var(--color-warm-white);
+      color: var(--color-forest-green);
+      cursor: pointer;
+    }
+
+    .primary-nav__close span {
+      position: absolute;
+      width: 1.125rem;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .primary-nav__close span:first-child {
+      transform: rotate(45deg);
+    }
+
+    .primary-nav__close span:last-child {
+      transform: rotate(-45deg);
     }
 
     .site-header[data-enhanced="true"][data-menu-open="true"] .primary-nav {
@@ -301,7 +389,8 @@ const currentPath = Astro.url.pathname;
 
   @media (prefers-reduced-motion: reduce) {
     .menu-toggle__icon span,
-    .primary-nav__link {
+    .primary-nav__link,
+    .primary-nav__close {
       transition: none;
     }
   }

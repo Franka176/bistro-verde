@@ -3,373 +3,762 @@ import Button from "../components/Button.astro";
 import Card from "../components/Card.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 
-const palette = [
-  { name: "Forest Green", value: "#244C3A" },
-  { name: "Sage Green", value: "#A8B9A0" },
-  { name: "Cream", value: "#F5F1E8" },
-  { name: "Warm White", value: "#FFFDF8" },
-  { name: "Terracotta", value: "#C87959" },
-  { name: "Charcoal", value: "#292E29" },
-  { name: "Muted Gray", value: "#777D75" },
+const dishes = [
+  {
+    name: "Avocado Toast",
+    description: "Pan de masa madre, palta cremosa, hojas frescas y un toque cítrico.",
+    price: "$8.900",
+    image: "/images/avocado-toast.webp",
+    alt: "Tostada artesanal con palta y hojas frescas",
+  },
+  {
+    name: "Bowl Mediterráneo",
+    description: "Falafel dorado, hummus suave, hojas frescas y granos con hierbas aromáticas.",
+    price: "$12.500",
+    image: "/images/mediterranean-bowl.webp",
+    alt: "Bowl mediterráneo de falafel, hummus, hojas frescas y vegetales",
+  },
+  {
+    name: "Risotto de Hongos",
+    description: "Arroz cremoso, hongos salteados y hierbas aromáticas.",
+    price: "$14.800",
+    image: "/images/mushroom-risotto.webp",
+    alt: "Risotto cremoso de hongos servido en un plato claro",
+  },
+  {
+    name: "Cheesecake de Frutos Rojos",
+    description: "Textura suave, base crocante y frutos rojos de estación.",
+    price: "$6.800",
+    image: "/images/berry-cheesecake.webp",
+    alt: "Porción de cheesecake cubierta con frutos rojos",
+  },
 ];
 ---
 
 <MainLayout
-  title="Identidad visual | Bistro Verde"
-  description="Demostración del sistema de identidad visual de Bistro Verde."
+  title="Bistro Verde | Cocina de estación en Tandil"
+  description="Cocina de estación, ingredientes frescos y momentos para disfrutar. Conocé Bistro Verde, un bistró contemporáneo en Tandil."
 >
-  <div class="demo-shell">
-    <p class="demo-notice label">Demostración de identidad visual · etapa de revisión</p>
-
-    <section class="intro" aria-labelledby="page-title">
-      <img
-        class="intro__logo"
-        src="/logo/logo-dark.svg"
-        alt="Bistro Verde, cocina de estación"
-        width="620"
-        height="136"
-      />
-      <p class="label">Sistema visual · 2026</p>
-      <h1 id="page-title">Sistema visual en construcción.</h1>
-      <p class="intro__copy text-secondary">
-        Una primera muestra de logotipo, color, tipografía y componentes para revisar el lenguaje visual.
-      </p>
-    </section>
-
-    <section class="demo-section" aria-labelledby="logos-title">
-      <div class="section-heading">
-        <div>
-          <p class="label">01 · Marca</p>
-          <h2 id="logos-title">Logotipo e isotipo</h2>
+  <div class="home-page">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero__copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Bistró contemporáneo · Tandil</p>
+        <h1 id="home-title">Una pausa para disfrutar lo natural.</h1>
+        <p class="hero__description">
+          Cocina de estación, ingredientes frescos y sabores hechos para compartir cada momento.
+        </p>
+        <div class="hero__actions">
+          <Button as="a" href="/carta/" size="large">Explorar la carta</Button>
+          <a class="text-link" href="/contacto/#reservas">Reservar una mesa <span aria-hidden="true">↗</span></a>
         </div>
-        <p class="text-secondary">Versiones tipográficas en SVG, preparadas para fondos claros y oscuros.</p>
+        <p class="hero__location">Un lugar para hacerle espacio a lo simple.</p>
       </div>
-
-      <div class="logo-grid">
-        <div class="logo-panel logo-panel--light">
-          <img src="/logo/logo-dark.svg" alt="Logotipo oscuro de Bistro Verde" width="620" height="136" />
-          <span class="text-secondary">Aplicación sobre fondo claro</span>
-        </div>
-        <div class="logo-panel logo-panel--dark">
-          <img src="/logo/logo-light.svg" alt="Logotipo claro de Bistro Verde" width="620" height="136" />
-          <span class="logo-panel__caption">Aplicación sobre fondo oscuro</span>
-        </div>
-        <div class="symbol-panel">
-          <img src="/logo/symbol.svg" alt="Isotipo geométrico de hoja" width="64" height="64" />
-          <span class="text-secondary">Isotipo · favicon</span>
-        </div>
+      <div class="hero__image-wrap">
+        <img
+          class="hero__image"
+          src="/images/hero.webp"
+          alt="Plato de risotto de hongos con hierbas frescas en una mesa cálida"
+          width="1800"
+          height="2700"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <span class="hero__image-note">Cocina de estación, a nuestro ritmo</span>
       </div>
     </section>
 
-    <section class="demo-section" id="palette" aria-labelledby="palette-title">
-      <div class="section-heading">
-        <div>
-          <p class="label">02 · Color</p>
-          <h2 id="palette-title">Paleta de marca</h2>
-        </div>
-        <p class="text-secondary">Tonos de bosque, hierbas, cerámica y papel cálido.</p>
+    <section class="welcome section-space container" aria-labelledby="welcome-title">
+      <div class="welcome__image-frame">
+        <img
+          src="/images/seasonal-bowl.webp"
+            alt="Bowl de arroz con vegetales, palta, atún y semillas de sésamo"
+          width="1400"
+          height="933"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="image-index" aria-hidden="true">01 / 04</span>
       </div>
-      <ul class="swatch-grid" aria-label="Colores de la identidad visual">
-        {palette.map((color) => (
-          <li class="swatch">
-            <span class="swatch__color" style={`--swatch-color: ${color.value}`} aria-hidden="true"></span>
-            <span class="swatch__name">{color.name}</span>
-            <code>{color.value}</code>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="demo-section" aria-labelledby="type-title">
-      <div class="section-heading">
-        <div>
-          <p class="label">03 · Tipografía</p>
-          <h2 id="type-title">Jerarquía tipográfica</h2>
-        </div>
-        <p class="text-secondary">Playfair Display aporta carácter editorial; DM Sans mantiene la lectura clara.</p>
-      </div>
-      <Card variant="outlined">
-        <p class="label">Encabezado principal · Playfair Display</p>
-        <h3 class="type-sample">Sabores que siguen su tiempo.</h3>
-        <p class="text-secondary">Texto secundario · DM Sans, para información de apoyo y lectura continua.</p>
-        <p class="price">$ 12.500 <span class="price__note">Precio de muestra tipográfica</span></p>
-      </Card>
-    </section>
-
-    <section class="demo-section" aria-labelledby="buttons-title">
-      <div class="section-heading">
-        <div>
-          <p class="label">04 · Interacción</p>
-          <h2 id="buttons-title">Botones</h2>
-        </div>
-        <p class="text-secondary">Variantes, tamaños y estados accesibles, sin comportamiento añadido.</p>
-      </div>
-      <div class="button-row">
-        <Button variant="primary" as="a" href="#cards">Primary · enlace</Button>
-        <Button variant="secondary" type="button">Secondary · botón</Button>
-        <Button variant="outline" size="small" type="button">Outline · pequeño</Button>
-        <Button variant="primary" size="large" type="button" disabled>Disabled</Button>
+      <div class="welcome__copy">
+        <p class="eyebrow">Una forma de encontrarnos</p>
+        <h2 id="welcome-title">Comer rico también puede sentirse bien.</h2>
+        <p>
+          En Bistro Verde, cada plato nace del gusto por lo fresco y lo hecho con cuidado. Un espacio
+          cercano donde la buena mesa se disfruta sin apuro.
+        </p>
+        <a class="text-link" href="/nosotros/">Conocé nuestra historia <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="demo-section demo-section--last" id="cards" aria-labelledby="cards-title">
-      <div class="section-heading">
-        <div>
-          <p class="label">05 · Superficies</p>
-          <h2 id="cards-title">Tarjetas</h2>
+    <section class="featured section-space" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">De nuestra cocina</p>
+            <h2 id="featured-title">Favoritos para cada momento.</h2>
+          </div>
+          <p>Una pequeña muestra de sabores que invitan a volver.</p>
         </div>
-        <p class="text-secondary">Contenedores editoriales reutilizables con contenido por slots.</p>
+
+        <div class="dish-grid">
+          {dishes.map((dish) => (
+            <Card variant="default" spacing="compact" class="dish-card">
+              <img
+                slot="media"
+                src={dish.image}
+                alt={dish.alt}
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="dish-card__heading">
+                <h3>{dish.name}</h3>
+                <span class="price">{dish.price}</span>
+              </div>
+              <p>{dish.description}</p>
+            </Card>
+          ))}
+        </div>
+        <p class="menu-note">Precios ilustrativos de este proyecto conceptual.</p>
+        <div class="featured__action">
+          <Button as="a" href="/carta/" variant="outline">Ver carta completa</Button>
+        </div>
       </div>
-      <div class="card-grid">
-        <Card variant="default" spacing="comfortable">
-          <h3 slot="header">Superficie base</h3>
-          <p>Fondo cálido y borde sutil para contenido independiente.</p>
-          <span slot="footer" class="label">Variante default</span>
-        </Card>
-        <Card variant="outlined" spacing="compact">
-          <h3 slot="header">Contorno ligero</h3>
-          <p>Un marco de salvia deja que el contenido conserve el protagonismo.</p>
-          <span slot="footer" class="label">Variante outlined</span>
-        </Card>
-        <Card variant="elevated" spacing="comfortable">
-          <h3 slot="header">Elevación discreta</h3>
-          <p>Una sombra suave separa la tarjeta sin competir con la tipografía.</p>
-          <span slot="footer" class="label">Variante elevated</span>
-        </Card>
+    </section>
+
+    <section class="philosophy section-space" aria-labelledby="philosophy-title">
+      <div class="philosophy__inner container">
+        <div class="philosophy__copy">
+          <p class="eyebrow eyebrow--light">Nuestra filosofía</p>
+          <h2 id="philosophy-title">El sabor cambia. El cuidado permanece.</h2>
+          <p>
+            Seguimos el ritmo de cada estación para elegir ingredientes frescos y preparar cada plato
+            con atención. Una cocina variada, con opciones vegetarianas y lugar para descubrir algo nuevo.
+          </p>
+          <ul class="values-list" aria-label="Principios de nuestra cocina">
+            <li>Cocina de estación</li>
+            <li>Ingredientes frescos</li>
+            <li>Preparaciones cuidadas</li>
+          </ul>
+        </div>
+        <div class="philosophy__image-frame">
+          <img
+            src="/images/seasonal-ingredients.webp"
+            alt="Vegetales frescos, hierbas y granos dispuestos sobre una mesa clara"
+            width="1400"
+            height="933"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>Lo simple, bien hecho.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section-space container" aria-labelledby="experience-title">
+      <div class="experience__image-frame">
+        <img
+          src="/images/bistro-interior.webp"
+          alt="Mesas de café junto a ventanas en un ambiente cálido"
+          width="1400"
+          height="933"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="experience__copy">
+        <p class="eyebrow">Un espacio para compartir</p>
+        <h2 id="experience-title">De la primera taza a la última charla.</h2>
+        <p>
+          Desayunos y brunch, almuerzos, meriendas o cenas: cada momento encuentra su lugar en un
+          ambiente cálido y contemporáneo. Vení a encontrarte, celebrar o simplemente hacer una pausa.
+        </p>
+        <a class="text-link" href="/experiencia/">Conocé la experiencia <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="closing-cta" aria-labelledby="closing-title">
+      <div class="closing-cta__inner container">
+        <img src="/logo/symbol.svg" alt="" width="56" height="56" loading="lazy" />
+        <p class="eyebrow eyebrow--light">Bistro Verde · Tandil</p>
+        <h2 id="closing-title">Tu próxima pausa empieza acá.</h2>
+        <p>Un buen plato, una mesa compartida y tiempo para disfrutar.</p>
+        <Button as="a" href="/contacto/#reservas" variant="secondary" size="large">Reservar una mesa</Button>
       </div>
     </section>
   </div>
 </MainLayout>
 
 <style>
-  .demo-shell {
-    width: min(calc(100% - 2 * var(--space-4)), var(--content-width));
-    margin-inline: auto;
-    padding-block: var(--space-6) var(--space-16);
+  .home-page {
+    overflow: clip;
   }
 
-  .demo-notice {
-    width: fit-content;
-    margin: 0 0 var(--space-8);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-small);
+  .container {
+    width: min(calc(100% - 2 * clamp(1rem, 5vw, 4rem)), var(--content-width));
+  }
+
+  .section-space {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    color: var(--color-forest-green);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .eyebrow span {
+    width: 1.5rem;
+    height: 1px;
+    background: var(--color-terracotta);
+  }
+
+  .eyebrow--light {
+    color: var(--color-sage-green);
+  }
+
+  .hero {
+    display: grid;
+    min-height: min(44rem, calc(100svh - 5.5rem));
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     background: var(--color-cream);
   }
 
-  .intro {
-    max-width: var(--content-width-narrow);
-    padding-block: var(--space-8) var(--space-12);
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(3.5rem, 8vw, 7.5rem) clamp(2rem, 7vw, 7.5rem);
   }
 
-  .intro__logo {
-    width: min(100%, 38rem);
+  .hero h1 {
+    max-width: 10ch;
+    margin-bottom: var(--space-6);
+    font-size: clamp(3rem, 6.25vw, 5.75rem);
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  .hero__description {
+    max-width: 36ch;
     margin-bottom: var(--space-8);
+    color: var(--color-charcoal);
+    font-size: clamp(1rem, 1.4vw, 1.1875rem);
   }
 
-  .intro .label,
-  .section-heading .label {
-    margin-bottom: var(--space-3);
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
   }
 
-  .intro h1 {
-    max-width: 12ch;
-    margin-bottom: var(--space-4);
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-forest-green);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration-color: var(--color-sage-green);
+    text-underline-offset: 0.35em;
+    transition: color var(--transition-fast), gap var(--transition-fast);
   }
 
-  .intro__copy {
-    max-width: 58ch;
-    margin: 0;
+  .text-link:hover {
+    gap: var(--space-3);
+    color: var(--color-terracotta);
   }
 
-  .demo-section {
-    padding-block: var(--space-12);
-    border-top: 1px solid var(--color-sage-green);
+  .hero__location {
+    margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+    color: var(--color-muted-gray);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
   }
 
-  .demo-section--last {
-    padding-bottom: var(--space-4);
+  .hero__image-wrap {
+    position: relative;
+    min-height: 32rem;
+    overflow: hidden;
+    background: var(--color-sage-green);
+  }
+
+  .hero__image {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    object-position: center 68%;
+  }
+
+  .hero__image-note {
+    position: absolute;
+    right: clamp(1rem, 3vw, 2.5rem);
+    bottom: clamp(1rem, 3vw, 2.5rem);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-warm-white);
+    color: var(--color-charcoal);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .welcome,
+  .experience {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.8fr);
+    align-items: center;
+    gap: clamp(3rem, 9vw, 8rem);
+  }
+
+  .welcome__image-frame,
+  .experience__image-frame,
+  .philosophy__image-frame {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-cream);
+  }
+
+  .welcome__image-frame {
+    aspect-ratio: 1.15;
+  }
+
+  .welcome__image-frame img,
+  .experience__image-frame img,
+  .philosophy__image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .welcome__image-frame img {
+    object-position: center 55%;
+  }
+
+  .image-index {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-warm-white);
+    color: var(--color-forest-green);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .welcome__copy,
+  .experience__copy {
+    max-width: 34rem;
+  }
+
+  .welcome h2,
+  .experience h2,
+  .philosophy h2 {
+    margin-bottom: var(--space-6);
+    font-size: clamp(2.35rem, 4vw, 3.8rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+
+  .welcome__copy > p:not(.eyebrow),
+  .experience__copy > p:not(.eyebrow) {
+    max-width: 45ch;
+    margin-bottom: var(--space-6);
+    color: var(--color-muted-gray);
+  }
+
+  .featured {
+    background: var(--color-cream);
   }
 
   .section-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 0.7fr);
+    display: flex;
     align-items: end;
+    justify-content: space-between;
     gap: var(--space-8);
-    margin-bottom: var(--space-6);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
   }
 
   .section-heading h2 {
-    margin: 0;
+    max-width: 15ch;
+    font-size: clamp(2.35rem, 4vw, 3.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
   }
 
   .section-heading > p {
-    max-width: 42ch;
-    margin: 0 0 var(--space-1);
+    max-width: 30ch;
+    margin: 0 0 var(--space-2);
+    color: var(--color-muted-gray);
   }
 
-  .logo-grid {
+  .dish-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(7rem, 0.5fr);
-    gap: var(--space-4);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.5rem);
   }
 
-  .logo-panel,
-  .symbol-panel {
+  .dish-card {
     display: flex;
-    min-width: 0;
-    min-height: 10rem;
     flex-direction: column;
-    justify-content: center;
-    gap: var(--space-4);
-    padding: var(--space-6);
-    border: 1px solid var(--color-cream);
-    border-radius: var(--radius-large);
+    padding: var(--space-3);
+    border-color: rgb(36 76 58 / 12%);
+    border-radius: var(--radius-medium);
   }
 
-  .logo-panel img {
+  .dish-card :global(.card__media) {
+    width: calc(100% + 2 * var(--space-3));
+    aspect-ratio: 1.14;
+    margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-4);
+    border-radius: var(--radius-medium) var(--radius-medium) 0 0;
+  }
+
+  .dish-card :global(.card__media img) {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
   }
 
-  .logo-panel--light,
-  .symbol-panel {
-    background: var(--color-warm-white);
+  .dish-card:hover :global(.card__media img) {
+    transform: scale(1.035);
   }
 
-  .logo-panel--dark {
-    border-color: var(--color-forest-green);
+  .dish-card :global(.card__content) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .dish-card__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .dish-card h3 {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.25;
+  }
+
+  .dish-card .price {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .dish-card p {
+    margin: 0;
+    color: var(--color-muted-gray);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .menu-note {
+    margin: var(--space-4) 0 0;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    text-align: right;
+  }
+
+  .featured__action {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-8);
+  }
+
+  .philosophy {
     background: var(--color-forest-green);
+    color: var(--color-cream);
   }
 
-  .logo-panel__caption {
-    color: var(--color-warm-white);
-    font-size: var(--text-secondary);
-  }
-
-  .symbol-panel {
-    align-items: center;
-    text-align: center;
-  }
-
-  .symbol-panel img {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .swatch-grid {
+  .philosophy__inner {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
-    gap: var(--space-4);
+    grid-template-columns: minmax(18rem, 0.82fr) minmax(0, 1.18fr);
+    align-items: center;
+    gap: clamp(3rem, 8vw, 7rem);
+  }
+
+  .philosophy h2 {
+    color: var(--color-warm-white);
+  }
+
+  .philosophy__copy > p:not(.eyebrow) {
+    max-width: 42ch;
+    margin-bottom: var(--space-6);
+    color: var(--color-cream);
+  }
+
+  .values-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .swatch {
-    display: grid;
-    min-width: 0;
-    gap: var(--space-1);
-  }
-
-  .swatch__color {
-    min-height: 4rem;
-    border: 1px solid rgb(41 46 41 / 12%);
-    border-radius: var(--radius-medium);
-    background: var(--swatch-color);
-  }
-
-  .swatch__name {
-    font-size: var(--text-secondary);
-    font-weight: 600;
-    line-height: 1.35;
-  }
-
-  .swatch code {
-    color: var(--color-charcoal);
-    font-family: var(--font-body);
+  .values-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-warm-white);
     font-size: 0.8125rem;
   }
 
-  .type-sample {
+  .values-list li::before {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-sage-green);
+    content: "";
+  }
+
+  .philosophy__image-frame {
+    aspect-ratio: 1.14;
+  }
+
+  .philosophy__image-frame span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-warm-white);
+    color: var(--color-forest-green);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-style: italic;
+  }
+
+  .experience {
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.8fr);
+  }
+
+  .experience__image-frame {
+    aspect-ratio: 1.2;
+  }
+
+  .closing-cta {
+    padding-block: clamp(4rem, 8vw, 7rem);
+    background: var(--color-charcoal);
+    color: var(--color-cream);
+    text-align: center;
+  }
+
+  .closing-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .closing-cta__inner > img {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .closing-cta .eyebrow {
+    justify-content: center;
     margin-bottom: var(--space-3);
   }
 
-  .price {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-3);
-    margin: var(--space-6) 0 0;
+  .closing-cta h2 {
+    margin-bottom: var(--space-4);
+    color: var(--color-warm-white);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: -0.04em;
   }
 
-  .price__note {
-    color: var(--color-charcoal);
-    font-size: var(--text-secondary);
-    font-weight: 400;
+  .closing-cta__inner > p:not(.eyebrow) {
+    margin-bottom: var(--space-8);
+    color: var(--color-cream);
   }
 
-  .button-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
+  @media (max-width: 900px) {
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__copy {
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+    }
+
+    .hero__image-wrap {
+      min-height: 36rem;
+    }
+
+    .welcome,
+    .experience {
+      gap: clamp(2rem, 6vw, 4rem);
+    }
+
+    .dish-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .dish-card h3 {
+      font-size: 1.375rem;
+    }
   }
 
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-  }
+  @media (max-width: 640px) {
+    .section-space {
+      padding-block: 4rem;
+    }
 
-  .card-grid h3 {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-  }
-
-  @media (max-width: 760px) {
-    .section-heading {
+    .hero {
       grid-template-columns: 1fr;
+    }
+
+    .hero__copy {
+      padding: 3.25rem max(1.25rem, calc((100vw - 34rem) / 2)) 2.5rem;
+    }
+
+    .hero h1 {
+      max-width: 11ch;
+      font-size: clamp(3rem, 13vw, 4.25rem);
+    }
+
+    .hero__description {
+      max-width: 34ch;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero__actions {
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .hero__location {
+      margin-top: var(--space-6);
+    }
+
+    .hero__image-wrap {
+      min-height: 0;
+      height: clamp(20rem, 88vw, 29rem);
+    }
+
+    .hero__image {
+      object-position: center 62%;
+    }
+
+    .welcome,
+    .experience,
+    .philosophy__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .welcome__image-frame {
+      aspect-ratio: 1.12;
+    }
+
+    .welcome__copy,
+    .experience__copy {
+      max-width: 40rem;
+    }
+
+    .section-heading {
+      display: block;
+      margin-bottom: var(--space-6);
+    }
+
+    .section-heading h2 {
+      margin-bottom: var(--space-3);
+    }
+
+    .section-heading > p {
+      margin: 0;
+    }
+
+    .dish-grid {
       gap: var(--space-3);
     }
 
-    .logo-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .dish-card {
+      padding: var(--space-2);
     }
 
-    .symbol-panel {
-      grid-column: 1 / -1;
-      min-height: 8rem;
-      flex-direction: row;
+    .dish-card :global(.card__media) {
+      width: calc(100% + 2 * var(--space-2));
+      aspect-ratio: 1;
+      margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) var(--space-3);
     }
 
-    .card-grid {
-      grid-template-columns: 1fr;
+    .dish-card__heading {
+      display: block;
+    }
+
+    .dish-card h3 {
+      margin-bottom: var(--space-1);
+      font-size: 1.125rem;
+    }
+
+    .dish-card .price {
+      font-size: 0.875rem;
+    }
+
+    .dish-card p {
+      margin-top: var(--space-2);
+      font-size: 0.8125rem;
+    }
+
+    .menu-note {
+      text-align: left;
+    }
+
+    .philosophy__inner {
+      gap: var(--space-6);
+    }
+
+    .experience__image-frame {
+      grid-row: 1;
+    }
+
+    .closing-cta {
+      padding-block: 4rem;
     }
   }
 
-  @media (max-width: 480px) {
-    .demo-shell {
-      width: min(calc(100% - 2 * var(--space-3)), var(--content-width));
+  @media (max-width: 360px) {
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
     }
 
-    .demo-section {
-      padding-block: var(--space-8);
+    .hero__actions :global(.button) {
+      width: 100%;
     }
 
-    .logo-grid {
+    .dish-grid {
       grid-template-columns: 1fr;
     }
 
-    .logo-panel {
-      min-height: 8rem;
-      padding: var(--space-4);
+    .dish-card :global(.card__media) {
+      aspect-ratio: 1.25;
     }
+  }
 
-    .symbol-panel {
-      grid-column: auto;
-    }
-
-    .button-row > * {
-      flex: 1 1 auto;
+  @media (prefers-reduced-motion: reduce) {
+    .text-link,
+    .dish-card :global(.card__media img) {
+      transition: none;
     }
   }
 </style>
