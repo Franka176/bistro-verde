@@ -1,0 +1,809 @@
+---
+import Button from "../components/Button.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const moments = [
+  {
+    number: "01",
+    title: "Desayunos y brunch",
+    description: "Café, tostadas y bowls frescos para arrancar el día a tu ritmo.",
+    image: "/images/avocado-toast.webp",
+    alt: "Tostada con palta y hojas frescas, una opción para el brunch",
+    time: "Por la mañana",
+  },
+  {
+    number: "02",
+    title: "Almuerzos",
+    description: "Platos de estación, ensaladas y propuestas equilibradas para hacer una pausa.",
+    image: "/images/mediterranean-bowl.webp",
+    alt: "Bowl mediterráneo con vegetales frescos y granos",
+    time: "Al mediodía",
+  },
+  {
+    number: "03",
+    title: "Meriendas",
+    description: "Café y algo rico para acompañar una charla o regalarse un momento tranquilo.",
+    image: "/images/berry-cheesecake.webp",
+    alt: "Porción de cheesecake con frutos rojos para la merienda",
+    time: "Por la tarde",
+  },
+  {
+    number: "04",
+    title: "Cenas",
+    description: "Sabores cuidados, un ambiente cálido y tiempo para encontrarse alrededor de la mesa.",
+    image: "/images/mushroom-risotto.webp",
+    alt: "Risotto de hongos servido en un plato claro",
+    time: "Por la noche",
+  },
+];
+
+const waysToEnjoy = [
+  {
+    number: "01",
+    title: "En el salón",
+    description: "Tomate un tiempo, elegí tu mesa y disfrutá la experiencia completa del bistró.",
+  },
+  {
+    number: "02",
+    title: "Para llevar",
+    description: "Algunas propuestas también se pueden disfrutar fuera del salón. Consultanos por disponibilidad.",
+  },
+  {
+    number: "03",
+    title: "Encuentros pequeños",
+    description: "Una comida compartida, un festejo íntimo o una reunión tranquila entre pocas personas.",
+  },
+];
+---
+
+<MainLayout
+  title="La experiencia | Bistro Verde"
+  description="Descubrí la experiencia de Bistro Verde: un espacio cálido, cocina de estación y momentos para disfrutar en Tandil."
+  socialImage="/images/bistro-interior.webp"
+>
+  <article class="experience-page">
+    <header class="experience-hero">
+      <div class="container experience-hero__layout">
+        <div class="experience-hero__copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Bistro Verde · Tandil</p>
+          <h1>Un lugar para<br /><em>hacer una pausa.</em></h1>
+          <p class="experience-hero__lead">
+            Buena comida, un ambiente sereno y momentos que se disfrutan sin apuro. Así imaginamos cada visita a Bistro Verde.
+          </p>
+          <div class="experience-hero__actions">
+            <Button as="a" href="/carta/" size="large">Explorar la carta</Button>
+            <a class="text-link" href="/contacto/#reservas">Reservar una mesa <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="experience-hero__figure">
+          <img
+            src="/images/bistro-interior.webp"
+            alt="Salón cálido con mesas de madera, vegetación y luz de ventana"
+            width="1400"
+            height="1000"
+            fetchpriority="high"
+          />
+          <figcaption>Un espacio para bajar el ritmo</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="space section-pad" aria-labelledby="space-title">
+      <div class="container space__layout">
+        <figure class="space__figure">
+          <img
+            src="/images/nosotros-espacio.webp"
+            alt="Interior contemporáneo de café con mesas de madera y plantas junto a la ventana"
+            width="1200"
+            height="1800"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Materiales cálidos, luz y verde</figcaption>
+        </figure>
+        <div class="space__copy">
+          <p class="eyebrow">El espacio</p>
+          <h2 id="space-title">Natural en los detalles.<br /><em>Cómodo para quedarse.</em></h2>
+          <p>
+            Imaginamos un bistró contemporáneo donde la madera, la vegetación y la luz natural aportan calidez sin quitarle protagonismo a la mesa.
+          </p>
+          <p>
+            Un entorno amable para compartir una comida, encontrarse con alguien o disfrutar de un rato propio, con la ciudad de Tandil como punto de partida.
+          </p>
+          <span class="space__aside">Un ambiente sereno, a cualquier hora.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="moments section-pad" aria-labelledby="moments-title">
+      <div class="container">
+        <div class="moments__heading">
+          <div>
+            <p class="eyebrow">Momentos para disfrutar</p>
+            <h2 id="moments-title">Cada momento<br /><em>tiene su sabor.</em></h2>
+          </div>
+          <p>Desde la primera taza hasta una cena compartida, la experiencia cambia con el día y con las ganas de cada uno.</p>
+        </div>
+        <ol class="moments__list">
+          {moments.map((moment) => (
+            <li class="moment">
+              <figure class="moment__figure">
+                <img src={moment.image} alt={moment.alt} width="900" height="700" loading="lazy" decoding="async" />
+                <figcaption>{moment.time}</figcaption>
+              </figure>
+              <div class="moment__copy">
+                <span class="moment__number">{moment.number}</span>
+                <h3>{moment.title}</h3>
+                <p>{moment.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="kitchen" aria-labelledby="kitchen-title">
+      <div class="container kitchen__layout">
+        <div class="kitchen__copy">
+          <p class="eyebrow eyebrow--light">Nuestra cocina</p>
+          <h2 id="kitchen-title">Una cocina que<br /><em>sigue la temporada.</em></h2>
+          <p>
+            Trabajamos desde ingredientes frescos y preparaciones cuidadas. Nos interesa combinar sabores y texturas con sencillez, y ofrecer variedad para distintos gustos.
+          </p>
+          <p>
+            La carta reúne alternativas vegetarianas y otras propuestas para elegir según el momento. La estación inspira; el disfrute marca el ritmo.
+          </p>
+          <Button as="a" href="/carta/" variant="secondary">Ver la carta completa</Button>
+        </div>
+        <figure class="kitchen__figure">
+          <img
+            src="/images/nosotros-preparacion.webp"
+            alt="Manos cortando hierbas frescas durante la preparación de una comida"
+            width="1500"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Preparar con atención, servir con calidez</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ways section-pad" aria-labelledby="ways-title">
+      <div class="container">
+        <div class="ways__heading">
+          <p class="eyebrow">Más formas de disfrutar</p>
+          <h2 id="ways-title">La experiencia<br /><em>se adapta al momento.</em></h2>
+        </div>
+        <ol class="ways__list">
+          {waysToEnjoy.map((way) => (
+            <li class="way">
+              <span class="way__number">{way.number}</span>
+              <div>
+                <h3>{way.title}</h3>
+                <p>{way.description}</p>
+              </div>
+              <span class="way__mark" aria-hidden="true">↗</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="gallery section-pad" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="gallery__heading">
+          <div>
+            <p class="eyebrow">Un vistazo a Bistro Verde</p>
+            <h2 id="gallery-title">Detalles que invitan<br /><em>a quedarse.</em></h2>
+          </div>
+          <p>El ambiente, los ingredientes y algo rico en la mesa: pequeñas partes de una misma experiencia.</p>
+        </div>
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--tall">
+            <img src="/images/bistro-interior.webp" alt="Luz de tarde sobre las mesas de madera del salón" width="900" height="1200" loading="lazy" decoding="async" />
+            <figcaption>El salón</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--wide">
+            <img src="/images/seasonal-ingredients.webp" alt="Selección colorida de ingredientes frescos para cocinar" width="1200" height="800" loading="lazy" decoding="async" />
+            <figcaption>La temporada</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="/images/hero.webp" alt="Risotto servido en una mesa cálida" width="900" height="700" loading="lazy" decoding="async" />
+            <figcaption>Algo recién hecho</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--pastry">
+            <img src="/images/berry-cheesecake.webp" alt="Pastelería de frutos rojos para acompañar el café" width="900" height="700" loading="lazy" decoding="async" />
+            <figcaption>La pausa dulce</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience-cta" aria-labelledby="cta-title">
+      <div class="container experience-cta__inner">
+        <p class="eyebrow">Tu próximo momento empieza acá</p>
+        <h2 id="cta-title">Elegí algo rico.<br /><em>Nos encontramos en la mesa.</em></h2>
+        <div class="experience-cta__actions">
+          <Button as="a" href="/carta/" variant="secondary" size="large">Descubrir la carta</Button>
+          <Button as="a" href="/contacto/#reservas" variant="outline" size="large" class="experience-cta__outline">Reservar una mesa</Button>
+        </div>
+      </div>
+    </section>
+    <p class="concept-note">Bistro Verde es un proyecto conceptual ficticio desarrollado para portfolio.</p>
+  </article>
+</MainLayout>
+
+<style>
+  .experience-page {
+    overflow: clip;
+    background: var(--color-warm-white);
+  }
+
+  .section-pad {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.15rem;
+    color: var(--color-forest-green);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 1.6rem;
+    height: 1px;
+    background: var(--color-terracotta);
+  }
+
+  .eyebrow--light {
+    color: var(--color-cream);
+  }
+
+  .experience-hero {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+    background: var(--color-cream);
+  }
+
+  .experience-hero__layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  .experience-hero__copy {
+    max-width: 40rem;
+  }
+
+  .experience-hero h1 {
+    margin: 0 0 1.35rem;
+    font-size: clamp(3rem, 8.3vw, 6.1rem);
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .experience-hero h1 em,
+  .space h2 em,
+  .moments h2 em,
+  .ways h2 em,
+  .gallery h2 em {
+    color: var(--color-terracotta);
+    font-weight: 500;
+  }
+
+  .experience-hero__lead {
+    max-width: 32rem;
+    margin-bottom: 1.75rem;
+    color: #454b45;
+    font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+    line-height: 1.75;
+  }
+
+  .experience-hero__actions,
+  .experience-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .text-link span {
+    color: var(--color-terracotta);
+  }
+
+  .experience-hero__figure,
+  .space__figure,
+  .kitchen__figure,
+  .moment__figure,
+  .gallery__item {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .experience-hero__figure img {
+    width: 100%;
+    aspect-ratio: 1.2 / 1;
+    border-radius: 48% 48% 0.5rem 0.5rem;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .experience-hero__figure figcaption,
+  .space__figure figcaption,
+  .kitchen__figure figcaption {
+    margin-top: 0.75rem;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-align: right;
+  }
+
+  .space {
+    background: var(--color-warm-white);
+  }
+
+  .space__layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 7rem);
+  }
+
+  .space__figure img {
+    width: 100%;
+    max-height: 38rem;
+    aspect-ratio: 0.95 / 1;
+    border-radius: 0.25rem 5rem 0.25rem 0.25rem;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+
+  .space h2,
+  .moments h2,
+  .ways h2,
+  .gallery h2 {
+    margin: 0;
+    font-size: clamp(2.35rem, 5vw, 4rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .space__copy > p:not(.eyebrow) {
+    max-width: 38rem;
+    color: #4d534d;
+    line-height: 1.8;
+  }
+
+  .space__copy h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .space__aside {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: var(--color-forest-green);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  .moments {
+    background: var(--color-cream);
+  }
+
+  .moments__heading,
+  .gallery__heading {
+    display: grid;
+    align-items: end;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .moments__heading > p,
+  .gallery__heading > p {
+    max-width: 27rem;
+    margin: 0 0 0.35rem;
+    color: #4d534d;
+    line-height: 1.8;
+  }
+
+  .moments__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .moment__figure {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    background: var(--color-sage-green);
+  }
+
+  .moment__figure img {
+    width: 100%;
+    aspect-ratio: 1.22 / 1;
+    object-fit: cover;
+    transition: transform var(--transition-medium);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .moment:hover .moment__figure img {
+      transform: scale(1.025);
+    }
+  }
+
+  .moment__figure figcaption {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: var(--radius-small);
+    background: var(--color-warm-white);
+    color: var(--color-forest-green);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .moment__copy {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    column-gap: 0.65rem;
+  }
+
+  .moment__number {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    padding-top: 0.3rem;
+    color: var(--color-terracotta);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .moment h3 {
+    margin: 0 0 0.5rem;
+    color: var(--color-forest-green);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  }
+
+  .moment p {
+    grid-column: 2;
+    margin: 0;
+    color: #4d534d;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .kitchen {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--color-forest-green);
+    color: var(--color-warm-white);
+  }
+
+  .kitchen__layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .kitchen h2 {
+    margin: 0 0 1.5rem;
+    color: var(--color-warm-white);
+    font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .kitchen h2 em,
+  .experience-cta h2 em {
+    color: var(--color-sage-green);
+    font-weight: 500;
+  }
+
+  .kitchen__copy > p:not(.eyebrow) {
+    max-width: 38rem;
+    color: var(--color-cream);
+    line-height: 1.8;
+  }
+
+  .kitchen__copy .button {
+    margin-top: 0.5rem;
+  }
+
+  .kitchen__figure img {
+    width: 100%;
+    aspect-ratio: 1.18 / 1;
+    border-radius: 0.25rem 0.25rem 5rem 0.25rem;
+    object-fit: cover;
+  }
+
+  .kitchen__figure figcaption {
+    color: var(--color-sage-green);
+  }
+
+  .ways {
+    background: var(--color-warm-white);
+  }
+
+  .ways__heading {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .ways__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgb(36 76 58 / 25%);
+    list-style: none;
+  }
+
+  .way {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.8rem;
+    align-items: start;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgb(36 76 58 / 25%);
+  }
+
+  .way__number {
+    padding-top: 0.35rem;
+    color: var(--color-terracotta);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .way h3 {
+    margin: 0 0 0.5rem;
+    color: var(--color-forest-green);
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  }
+
+  .way p {
+    max-width: 38rem;
+    margin: 0;
+    color: #4d534d;
+    line-height: 1.7;
+  }
+
+  .way__mark {
+    color: var(--color-forest-green);
+    font-size: 1.1rem;
+  }
+
+  .gallery {
+    background: var(--color-cream);
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .gallery__item {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-sage-green);
+  }
+
+  .gallery__item img {
+    width: 100%;
+    height: 100%;
+    min-height: 9rem;
+    aspect-ratio: 0.9 / 1;
+    object-fit: cover;
+  }
+
+  .gallery__item--tall {
+    grid-row: span 2;
+  }
+
+  .gallery__item--tall img {
+    aspect-ratio: 0.7 / 1;
+  }
+
+  .gallery__item--wide {
+    grid-column: 2;
+  }
+
+  .gallery__item--wide img {
+    aspect-ratio: 1.3 / 1;
+  }
+
+  .gallery__item figcaption {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    color: var(--color-warm-white);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-shadow: 0 1px 5px rgb(0 0 0 / 70%);
+  }
+
+  .experience-cta {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+    text-align: center;
+  }
+
+  .experience-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .experience-cta h2 {
+    margin: 0 0 2rem;
+    color: var(--color-forest-green);
+    font-size: clamp(2.4rem, 6.2vw, 4.75rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .experience-cta__actions {
+    justify-content: center;
+  }
+
+  .experience-cta h2 em {
+    color: var(--color-terracotta);
+  }
+
+  .concept-note {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: #1c3d2e;
+    color: var(--color-cream);
+    font-size: 0.75rem;
+    letter-spacing: 0.025em;
+    text-align: center;
+  }
+
+  @media (min-width: 700px) {
+    .experience-hero__layout,
+    .space__layout,
+    .kitchen__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .experience-hero__figure {
+      max-width: 34rem;
+      justify-self: end;
+    }
+
+    .space__figure {
+      max-width: 31rem;
+    }
+
+    .moments__heading,
+    .gallery__heading {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.7fr);
+    }
+
+    .moments__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem 1.75rem;
+    }
+
+    .ways__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .way {
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      padding-block: 1.5rem 0;
+      border-bottom: 0;
+    }
+
+    .gallery__grid {
+      grid-template-columns: 1.05fr 1.15fr 0.9fr;
+      grid-template-rows: minmax(11rem, 17rem) minmax(11rem, 17rem);
+      gap: 1rem;
+    }
+
+    .gallery__item--tall {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+
+    .gallery__item--wide {
+      grid-column: 2 / 4;
+      grid-row: 1;
+    }
+
+    .gallery__item:not(.gallery__item--tall):not(.gallery__item--wide) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .gallery__item--pastry {
+      grid-column: 3 !important;
+      grid-row: 2 !important;
+    }
+
+    .gallery__item img,
+    .gallery__item--tall img,
+    .gallery__item--wide img {
+      aspect-ratio: auto;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .experience-hero__layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(24rem, 0.95fr);
+    }
+
+    .experience-hero__figure {
+      width: 100%;
+      max-width: 36rem;
+    }
+
+    .space__layout {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .kitchen__layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .kitchen__figure {
+      max-width: 34rem;
+      justify-self: end;
+    }
+
+    .moments__list {
+      gap: 3rem 2rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .experience-hero h1 {
+      font-size: clamp(2.7rem, 12vw, 3.15rem);
+    }
+
+    .experience-hero__actions,
+    .experience-cta__actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .gallery__grid {
+      gap: 0.5rem;
+    }
+
+    .gallery__item img {
+      min-height: 8rem;
+    }
+
+    .way {
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      column-gap: 0.55rem;
+    }
+  }
+</style>

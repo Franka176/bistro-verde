@@ -1,0 +1,70 @@
+---
+import Button from "../components/Button.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Página no encontrada | Bistro Verde"
+  description="La página que buscás no está disponible. Volvé al inicio o explorá la carta de Bistro Verde."
+>
+  <section class="not-found container" aria-labelledby="not-found-title">
+    <p class="not-found__eyebrow">404 · Un camino que no encontramos</p>
+    <h1 id="not-found-title">Esta página quedó<br /><em>fuera de la carta.</em></h1>
+    <p>Puede que el enlace haya cambiado. Te invitamos a volver al inicio o seguir explorando sabores.</p>
+    <div class="not-found__actions">
+      <Button as="a" href="/">Ir al inicio</Button>
+      <Button as="a" href="/carta/" variant="outline">Explorar la carta</Button>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    min-height: min(66vh, 44rem);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+
+  .not-found__eyebrow {
+    margin-bottom: var(--space-4);
+    color: var(--color-forest-green);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .not-found h1 {
+    margin-bottom: var(--space-6);
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  .not-found h1 em {
+    color: var(--color-terracotta);
+    font-weight: 500;
+  }
+
+  .not-found > p:not(.not-found__eyebrow) {
+    max-width: 42ch;
+    margin-bottom: var(--space-8);
+    color: var(--color-muted-gray);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 390px) {
+    .not-found__actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,849 @@
+---
+import Button from "../components/Button.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="Contacto y reservas | Bistro Verde"
+  description="Encontrá la información de contacto de Bistro Verde en Tandil y completá una solicitud de reserva de demostración."
+  socialImage="/images/bistro-interior.webp"
+>
+  <article class="contact-page">
+    <header class="contact-hero">
+      <div class="container contact-hero__layout">
+        <div class="contact-hero__copy">
+          <p class="eyebrow"><span aria-hidden="true"></span> Bistro Verde · Tandil</p>
+          <h1>Nos encontramos<br /><em>alrededor de la mesa.</em></h1>
+          <p>
+            Un café, un almuerzo tranquilo o una cena para compartir. Nos gustaría ser parte de tu próximo momento.
+          </p>
+          <Button as="a" href="#reservas" size="large">Solicitar una reserva</Button>
+        </div>
+        <figure class="contact-hero__figure">
+          <img
+            src="/images/bistro-interior.webp"
+            alt="Salón cálido de Bistro Verde con mesas de madera y luz natural"
+            width="1400"
+            height="1000"
+            fetchpriority="high"
+          />
+          <figcaption>Una mesa te espera en Tandil</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section class="contact-details section-pad" aria-labelledby="details-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Información útil</p>
+          <h2 id="details-title">Estamos en<br /><em>Tandil.</em></h2>
+        </div>
+        <div class="details-grid">
+          <section class="details-block details-block--location" aria-labelledby="location-title">
+            <span class="details-block__index" aria-hidden="true">01</span>
+            <div>
+              <h3 id="location-title">Ubicación</h3>
+              <address>
+                San Martín 742<br />
+                Tandil, Buenos Aires, Argentina
+              </address>
+              <p class="details-note">Dirección conceptual para este proyecto de portfolio.</p>
+            </div>
+            <div class="location-mark" aria-hidden="true">
+              <span class="location-mark__ring"></span>
+              <span class="location-mark__dot"></span>
+              <span class="location-mark__label">Tandil</span>
+            </div>
+          </section>
+
+          <section class="details-block details-block--contact" aria-labelledby="contact-info-title">
+            <span class="details-block__index" aria-hidden="true">02</span>
+            <div>
+              <h3 id="contact-info-title">Contacto</h3>
+              <p>+54 249 442-7810</p>
+              <p>hola@bistroverde.com.ar</p>
+              <p class="details-note">Datos ficticios definidos para el proyecto.</p>
+            </div>
+          </section>
+
+          <section class="details-block details-block--hours" aria-labelledby="hours-title">
+            <span class="details-block__index" aria-hidden="true">03</span>
+            <div class="hours-content">
+              <h3 id="hours-title">Horarios</h3>
+              <dl class="hours-list">
+                <div><dt>Lunes</dt><dd>Cerrado</dd></div>
+                <div><dt>Martes a viernes</dt><dd>08:00–22:00</dd></div>
+                <div><dt>Sábado</dt><dd>09:00–23:00</dd></div>
+                <div><dt>Domingo</dt><dd>09:00–18:00</dd></div>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation section-pad" id="reservas" aria-labelledby="reservation-title">
+      <div class="container reservation__layout">
+        <div class="reservation__intro">
+          <p class="eyebrow">Una mesa para compartir</p>
+          <h2 id="reservation-title">Contanos<br /><em>cuándo te gustaría venir.</em></h2>
+          <p>
+            Completá tus datos y tus preferencias. Esta demostración solo muestra cómo sería una solicitud; no consulta disponibilidad ni registra una reserva real.
+          </p>
+          <div class="reservation__aside">
+            <span aria-hidden="true">✳</span>
+            <p>Los campos marcados con <strong>*</strong> son obligatorios.</p>
+          </div>
+        </div>
+
+        <div class="reservation__panel">
+          <form id="reservation-form" class="reservation-form" novalidate autocomplete="off">
+            <div class="form-heading">
+              <p class="eyebrow">Solicitud de reserva</p>
+              <p>Dejanos la información para esta demostración.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="guest-name">Nombre <span aria-hidden="true">*</span></label>
+                <input id="guest-name" name="name" type="text" autocomplete="off" required aria-describedby="guest-name-error" />
+                <span class="field-error" id="guest-name-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-email">Correo electrónico <span aria-hidden="true">*</span></label>
+                <input id="guest-email" name="email" type="email" inputmode="email" autocomplete="off" required aria-describedby="guest-email-error" />
+                <span class="field-error" id="guest-email-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-phone">Teléfono <span class="optional-label">Opcional</span></label>
+                <input id="guest-phone" name="phone" type="tel" inputmode="tel" autocomplete="off" aria-describedby="guest-phone-error" />
+                <span class="field-error" id="guest-phone-error"></span>
+              </div>
+
+              <div class="form-field form-field--split">
+                <div>
+                  <label for="guest-date">Fecha <span aria-hidden="true">*</span></label>
+                  <input id="guest-date" name="date" type="date" required aria-describedby="guest-date-error" />
+                  <span class="field-error" id="guest-date-error"></span>
+                </div>
+                <div>
+                  <label for="guest-time">Horario preferido <span aria-hidden="true">*</span></label>
+                  <input id="guest-time" name="time" type="time" required aria-describedby="guest-time-error" />
+                  <span class="field-error" id="guest-time-error"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="guest-count">Cantidad de personas <span aria-hidden="true">*</span></label>
+                <input id="guest-count" name="guests" type="number" min="1" max="10" step="1" inputmode="numeric" required aria-describedby="guest-count-hint guest-count-error" />
+                <span class="field-hint" id="guest-count-hint">De 1 a 10 personas.</span>
+                <span class="field-error" id="guest-count-error"></span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label for="guest-comments">Comentarios <span class="optional-label">Opcional</span></label>
+                <textarea id="guest-comments" name="comments" rows="4" autocomplete="off" aria-describedby="guest-comments-error"></textarea>
+                <span class="field-error" id="guest-comments-error"></span>
+              </div>
+            </div>
+
+            <p class="form-privacy">Esta demostración no envía ni guarda tus datos.</p>
+            <Button type="submit" size="large" class="form-submit">Enviar solicitud de demostración</Button>
+          </form>
+
+          <div class="reservation-success" id="reservation-success" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="reservation-success__mark" aria-hidden="true">✓</span>
+            <p class="eyebrow">Solicitud de demostración</p>
+            <h3>¡Gracias por tu solicitud!</h3>
+            <p>Esta es una demostración del sistema de reservas de Bistro Verde. No se ha enviado una reserva real.</p>
+            <button class="form-reset" type="button" data-reservation-reset>Completar otra solicitud</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-cta" aria-labelledby="contact-cta-title">
+      <div class="container contact-cta__inner">
+        <p class="eyebrow">Hay mucho para descubrir</p>
+        <h2 id="contact-cta-title">El próximo encuentro<br /><em>puede empezar en la carta.</em></h2>
+        <div class="contact-cta__actions">
+          <Button as="a" href="/carta/" variant="secondary" size="large">Explorar la carta</Button>
+          <Button as="a" href="/experiencia/" variant="outline" size="large" class="contact-cta__outline">Conocer la experiencia</Button>
+        </div>
+      </div>
+    </section>
+    <p class="concept-note">Bistro Verde es un proyecto conceptual ficticio desarrollado para portfolio.</p>
+  </article>
+</MainLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#reservation-form");
+  const successMessage = document.querySelector<HTMLElement>("#reservation-success");
+  const resetButton = document.querySelector<HTMLButtonElement>("[data-reservation-reset]");
+  const nameField = document.querySelector<HTMLInputElement>("#guest-name");
+  const emailField = document.querySelector<HTMLInputElement>("#guest-email");
+  const phoneField = document.querySelector<HTMLInputElement>("#guest-phone");
+  const dateField = document.querySelector<HTMLInputElement>("#guest-date");
+  const timeField = document.querySelector<HTMLInputElement>("#guest-time");
+  const guestCountField = document.querySelector<HTMLInputElement>("#guest-count");
+  const commentsField = document.querySelector<HTMLTextAreaElement>("#guest-comments");
+
+  const fields = [nameField, emailField, phoneField, dateField, timeField, guestCountField, commentsField]
+    .filter((field): field is HTMLInputElement | HTMLTextAreaElement => field !== null);
+
+  function localDateString(date: Date) {
+    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
+    return localDate.toISOString().slice(0, 10);
+  }
+
+  function updateDateMinimum() {
+    if (dateField) dateField.min = localDateString(new Date());
+  }
+
+  function setFieldError(field: HTMLInputElement | HTMLTextAreaElement, message: string) {
+    const error = document.querySelector<HTMLElement>(`#${field.id}-error`);
+    field.setAttribute("aria-invalid", "true");
+    if (error) error.textContent = message;
+  }
+
+  function clearFieldError(field: HTMLInputElement | HTMLTextAreaElement) {
+    const error = document.querySelector<HTMLElement>(`#${field.id}-error`);
+    field.removeAttribute("aria-invalid");
+    if (error) error.textContent = "";
+  }
+
+  function fieldError(field: HTMLInputElement | HTMLTextAreaElement) {
+    if (field === nameField && !field.value.trim()) return "Ingresá tu nombre.";
+    if (field === emailField) {
+      if (!field.value.trim()) return "Ingresá tu correo electrónico.";
+      if (!emailField?.validity.valid) return "Ingresá un correo electrónico válido.";
+    }
+    if (field === dateField) {
+      if (!field.value) return "Elegí una fecha.";
+      if (dateField?.min && field.value < dateField.min) return "Elegí una fecha desde hoy en adelante.";
+    }
+    if (field === timeField && !field.value) return "Elegí un horario preferido.";
+    if (field === guestCountField) {
+      if (!field.value) return "Indicá cuántas personas asistirían.";
+      const count = Number(field.value);
+      if (!Number.isInteger(count) || count < 1 || count > 10) return "La cantidad debe ser un número entero entre 1 y 10.";
+    }
+    return "";
+  }
+
+  function validateField(field: HTMLInputElement | HTMLTextAreaElement) {
+    const message = fieldError(field);
+    if (message) setFieldError(field, message);
+    else clearFieldError(field);
+    return !message;
+  }
+
+  updateDateMinimum();
+
+  fields.forEach((field) => {
+    field.addEventListener("input", () => {
+      if (field.hasAttribute("aria-invalid")) validateField(field);
+    });
+    field.addEventListener("change", () => {
+      if (field.hasAttribute("aria-invalid")) validateField(field);
+    });
+  });
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    updateDateMinimum();
+
+    const invalidFields = fields.filter((field) => !validateField(field));
+    if (invalidFields.length > 0) {
+      invalidFields[0]?.focus();
+      return;
+    }
+
+    if (form && successMessage) {
+      form.hidden = true;
+      successMessage.hidden = false;
+      successMessage.focus();
+    }
+  });
+
+  resetButton?.addEventListener("click", () => {
+    form?.reset();
+    fields.forEach(clearFieldError);
+    updateDateMinimum();
+    if (successMessage) successMessage.hidden = true;
+    if (form) form.hidden = false;
+    nameField?.focus();
+  });
+</script>
+
+<style>
+  .contact-page {
+    overflow: clip;
+    background: var(--color-warm-white);
+  }
+
+  .section-pad {
+    padding-block: clamp(4rem, 8vw, 7.5rem);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.15rem;
+    color: var(--color-forest-green);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .eyebrow > span {
+    width: 1.6rem;
+    height: 1px;
+    background: var(--color-terracotta);
+  }
+
+  .eyebrow--light {
+    color: var(--color-cream);
+  }
+
+  .contact-hero {
+    padding-block: clamp(3.5rem, 7vw, 6.25rem);
+    background: var(--color-cream);
+  }
+
+  .contact-hero__layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  .contact-hero__copy {
+    max-width: 42rem;
+  }
+
+  .contact-hero h1 {
+    margin: 0 0 1.4rem;
+    font-size: clamp(2.8rem, 8vw, 5.8rem);
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+  }
+
+  .contact-hero h1 em,
+  .section-heading h2 em,
+  .reservation__intro h2 em {
+    color: var(--color-terracotta);
+    font-weight: 500;
+  }
+
+  .contact-hero__copy > p:not(.eyebrow) {
+    max-width: 31rem;
+    margin-bottom: 1.75rem;
+    color: #454b45;
+    font-size: clamp(1.0625rem, 1.8vw, 1.2rem);
+    line-height: 1.75;
+  }
+
+  .contact-hero__figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .contact-hero__figure img {
+    width: 100%;
+    aspect-ratio: 1.2 / 1;
+    border-radius: 48% 48% 0.5rem 0.5rem;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .contact-hero__figure figcaption {
+    margin-top: 0.75rem;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-align: right;
+  }
+
+  .contact-details {
+    background: var(--color-warm-white);
+  }
+
+  .section-heading {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .section-heading h2,
+  .reservation__intro h2 {
+    margin: 0;
+    color: var(--color-forest-green);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid rgb(36 76 58 / 22%);
+  }
+
+  .details-block {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid rgb(36 76 58 / 22%);
+  }
+
+  .details-block__index {
+    padding-top: 0.35rem;
+    color: var(--color-terracotta);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .details-block h3 {
+    margin: 0 0 0.8rem;
+    color: var(--color-forest-green);
+    font-size: 1.5rem;
+  }
+
+  .details-block address,
+  .details-block p:not(.details-note) {
+    margin: 0 0 0.55rem;
+    color: var(--color-charcoal);
+    font-size: 0.9375rem;
+    font-style: normal;
+    line-height: 1.7;
+  }
+
+  .details-note {
+    max-width: 30rem;
+    margin: 0.75rem 0 0;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  .location-mark {
+    display: none;
+  }
+
+  .hours-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .hours-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-charcoal);
+    font-size: 0.875rem;
+  }
+
+  .hours-list dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .reservation {
+    background: var(--color-cream);
+    scroll-margin-top: 1.5rem;
+  }
+
+  .reservation__layout {
+    display: grid;
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+  }
+
+  .reservation__intro {
+    max-width: 33rem;
+  }
+
+  .reservation__intro h2 {
+    margin-bottom: 1.35rem;
+  }
+
+  .reservation__intro > p:not(.eyebrow) {
+    color: #4d534d;
+    line-height: 1.8;
+  }
+
+  .reservation__aside {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(36 76 58 / 24%);
+    color: var(--color-forest-green);
+  }
+
+  .reservation__aside > span {
+    color: var(--color-terracotta);
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .reservation__aside p {
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+
+  .reservation__panel {
+    min-width: 0;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    border: 1px solid rgb(36 76 58 / 12%);
+    border-radius: var(--radius-large);
+    background: var(--color-warm-white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .form-heading {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-cream);
+  }
+
+  .form-heading .eyebrow {
+    margin-bottom: 0.35rem;
+  }
+
+  .form-heading > p:last-child {
+    margin: 0;
+    color: var(--color-muted-gray);
+    font-size: 0.875rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .form-field,
+  .form-field--split > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-field label,
+  .form-field--split label {
+    margin-bottom: 0.4rem;
+    color: var(--color-charcoal);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .form-field label > span[aria-hidden="true"] {
+    color: var(--color-terracotta);
+  }
+
+  .optional-label {
+    margin-left: 0.35rem;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #b9beb7;
+    border-radius: var(--radius-small);
+    background: var(--color-warm-white);
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .form-field textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .form-field input[aria-invalid="true"],
+  .form-field textarea[aria-invalid="true"] {
+    border-color: #9d3e2c;
+  }
+
+  .form-field input:focus-visible,
+  .form-field textarea:focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 2px;
+  }
+
+  .form-field--split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .field-hint,
+  .field-error {
+    display: block;
+    min-height: 1.1rem;
+    margin-top: 0.3rem;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .field-error {
+    color: #8c3426;
+  }
+
+  .form-privacy {
+    margin: 1rem 0;
+    color: var(--color-muted-gray);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  :global(.form-submit) {
+    width: 100%;
+  }
+
+  .reservation-success {
+    padding-block: 1rem;
+    text-align: center;
+  }
+
+  .reservation-success[hidden],
+  .reservation-form[hidden] {
+    display: none;
+  }
+
+  .reservation-success__mark {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    background: var(--color-sage-green);
+    color: var(--color-forest-green);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .reservation-success .eyebrow {
+    justify-content: center;
+  }
+
+  .reservation-success h3 {
+    margin: 0 0 0.75rem;
+    color: var(--color-forest-green);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .reservation-success > p:not(.eyebrow) {
+    max-width: 32rem;
+    margin: 0 auto 1.5rem;
+    color: #4d534d;
+    line-height: 1.7;
+  }
+
+  .form-reset {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    border: 1px solid var(--color-forest-green);
+    border-radius: var(--radius-medium);
+    background: transparent;
+    color: var(--color-forest-green);
+    font-family: var(--font-body);
+    font-weight: 600;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+  }
+
+  .form-reset:hover {
+    background: var(--color-forest-green);
+    color: var(--color-warm-white);
+  }
+
+  .contact-cta {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+    background: var(--color-cream);
+    color: var(--color-charcoal);
+    text-align: center;
+  }
+
+  .contact-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-cta h2 {
+    margin: 0 0 2rem;
+    color: var(--color-forest-green);
+    font-size: clamp(2.4rem, 6vw, 4.75rem);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .contact-cta h2 em {
+    color: var(--color-terracotta);
+    font-weight: 500;
+  }
+
+  .contact-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 1.25rem;
+  }
+
+  .concept-note {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: #1c3d2e;
+    color: var(--color-cream);
+    font-size: 0.75rem;
+    letter-spacing: 0.025em;
+    text-align: center;
+  }
+
+  @media (min-width: 700px) {
+    .contact-hero__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .contact-hero__figure {
+      max-width: 34rem;
+      justify-self: end;
+    }
+
+    .details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+
+    .details-block--hours {
+      grid-column: 1 / -1;
+    }
+
+    .reservation__layout {
+      grid-template-columns: minmax(0, 0.82fr) minmax(25rem, 1.18fr);
+    }
+
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-field--split,
+    .form-field--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .contact-hero__layout {
+      grid-template-columns: minmax(0, 1.05fr) minmax(24rem, 0.95fr);
+    }
+
+    .contact-hero__figure {
+      width: 100%;
+      max-width: 36rem;
+    }
+
+    .details-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: 1.5rem;
+      border-top: 0;
+    }
+
+    .details-block {
+      min-height: 16rem;
+      border-top: 1px solid rgb(36 76 58 / 22%);
+      border-bottom: 1px solid rgb(36 76 58 / 22%);
+    }
+
+    .details-block--hours {
+      grid-column: auto;
+    }
+
+    .location-mark {
+      position: absolute;
+      right: 0.5rem;
+      bottom: 1.25rem;
+      display: grid;
+      width: 4.5rem;
+      height: 4.5rem;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--color-cream);
+    }
+
+    .location-mark__ring {
+      position: absolute;
+      inset: 0.55rem;
+      border: 1px solid var(--color-sage-green);
+      border-radius: 50%;
+    }
+
+    .location-mark__dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border: 2px solid var(--color-warm-white);
+      border-radius: 50%;
+      background: var(--color-terracotta);
+      box-shadow: 0 0 0 1px var(--color-terracotta);
+    }
+
+    .location-mark__label {
+      position: absolute;
+      right: -0.35rem;
+      bottom: -0.25rem;
+      padding: 0.15rem 0.35rem;
+      background: var(--color-warm-white);
+      color: var(--color-forest-green);
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .contact-hero h1 {
+      font-size: clamp(2.55rem, 11.5vw, 3rem);
+    }
+
+    .form-field--split {
+      gap: 0.5rem;
+    }
+
+    .form-field--split input {
+      padding-inline: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-cta__actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+</style>

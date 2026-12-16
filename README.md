@@ -1,43 +1,73 @@
-# Astro Starter Kit: Minimal
+# Bistro Verde
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Sitio institucional multipágina para **Bistro Verde — Cocina de estación**, un restaurante conceptual ficticio ubicado en Tandil, Buenos Aires. Proyecto de portfolio diseñado y desarrollado por **ZENTRA — Digital Development**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Tecnologías
 
-## 🚀 Project Structure
+- Astro con salida estática.
+- TypeScript en modo estricto.
+- HTML semántico, CSS y JavaScript nativo.
+- Sin frameworks de interfaz ni backend.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Funcionalidades
+
+- Páginas de Inicio, Nuestra historia, Carta, Experiencia y Contacto.
+- Navegación responsive con menú móvil accesible.
+- Carta organizada por categorías.
+- Formulario de reserva de demostración validado en el navegador. No envía ni almacena datos y no confirma reservas reales.
+- Metadatos básicos y sociales, iconos del sitio y página 404.
+
+Todo el restaurante, su información de contacto, horarios, menú y precios son ficticios y se presentan únicamente con fines de portfolio.
+
+## Estructura
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/
+  images/             Fotografías WebP del sitio
+  logo/               Logotipos SVG
+  favicon.svg         Isotipo de Bistro Verde
+src/
+  components/         Botones, tarjetas, header y footer
+  data/               Datos de la carta
+  layouts/            Layout compartido
+  pages/              Rutas del sitio y página 404
+  styles/             Tokens y estilos globales
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Requisitos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Node.js `>=22.23.4` (según `package.json` y `.node-version`) y npm.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Desarrollo local
 
-## 🧞 Commands
+Desde la raíz del proyecto:
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npm install
+npm run dev
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+En Windows PowerShell también se pueden ejecutar los comandos mediante `npm.cmd`.
 
-## 👀 Want to learn more?
+## Comprobaciones y compilación
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+npm exec -- tsc --noEmit
+npm run build
+npm run preview
+```
+
+Astro genera el sitio compilado en `dist/`. `preview` sirve localmente esa compilación.
+
+## Cloudflare Pages
+
+- Framework preset: Astro.
+- Build command: `npm run build`.
+- Build output directory: `dist`.
+- Configurar Node.js `22.23.4` o superior para coincidir con los requisitos del proyecto.
+
+El sitio usa salida estática y no necesita un adaptador de Cloudflare.
+
+## Contenido y créditos
+
+El crédito de diseño y desarrollo del proyecto corresponde a ZENTRA — Digital Development. Los recursos gráficos se encuentran en `public/`; revisar sus condiciones de uso antes de reutilizarlos fuera de este portfolio. No se declara una licencia de reutilización para la marca ni para el contenido del proyecto.
